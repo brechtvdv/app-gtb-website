@@ -1,0 +1,91 @@
+# 't Goed tussen Beken: semantic.works-stack, afgestemd op een Hetzner CX23 (4 GB).
+x-basis: &basis
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+services:
+  caddy: # HTTPS en verdeling van het verkeer
+    <<: *basis
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMEIN: ${DOMEIN:?Vul DOMEIN in .env in}
+    volumes:
+      - ./config/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./data/caddy:/data
+
+  frontend: # EmberJS
+    <<: *basis
+    build: ${FRONTEND_BRON:-https://github.com/brechtvdv/frontend-gtb.git#main}
+
+  identifier:
+    <<: *basis
+    image: semtech/mu-identifier:1.11.0
+    environment:
+      SESSION_COOKIE_SECURE: "on"
+
+  dispatcher:
+    <<: *basis
+    image: semtech/mu-dispatcher:2.1.1
+    volumes:
+      - ./config/dispatcher:/config
+
+  resource:
+    <<: *basis
+    image: semtech/mu-cl-resources:1.27.2
+    volumes:
+      - ./config/resources:/config
+
+  hoeve: # eigen service: kalender, aanvragen, beheer, Airbnb-koppeling
+    <<: *basis
+    build: ./services/hoeve
+    environment:
+      ALLOW_MU_AUTH_SUDO: "true"
+      # Queries bevatten gegevens van gasten en horen niet in de logs.
+      LOG_SPARQL_ALL: "false"
+      DEBUG_AUTH_HEADERS: "false"
+      SITE_URL: https://${DOMEIN}
+      BEHEER_GEBRUIKER: ${BEHEER_GEBRUIKER:-hoeve}
+      BEHEER_WACHTWOORD: ${BEHEER_WACHTWOORD:?Vul BEHEER_WACHTWOORD in .env in}
+      AIRBNB_ICAL_URL: ${AIRBNB_ICAL_URL:-}
+      ICAL_SLEUTEL: ${ICAL_SLEUTEL:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      MAIL_VAN: ${MAIL_VAN:-}
+      MAIL_NAAR: ${MAIL_NAAR:-}
+
+  migrations:
+    <<: *basis
+    image: semtech/mu-migrations-service:0.9.0
+    links:
+      - triplestore:database
+    environment:
+      MU_SPARQL_TIMEOUT: 600
+    volumes:
+      - ./config/migrations:/data/migrations
+
+  database:
+    <<: *basis
+    image: semtech/sparql-parser:0.0.15
+    volumes:
+      - ./config/authorization:/config
+      - ./data/authorization:/data
+
+  triplestore:
+    <<: *basis
+    image: redpencil/virtuoso:1.4.0
+    environment:
+      SPARQL_UPDATE: "true"
+    mem_limit: 1700m
+    volumes:
+      - ./data/db:/data
+      - ./config/virtuoso/virtuoso.ini:/data/virtuoso.ini

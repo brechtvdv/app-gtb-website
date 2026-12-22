@@ -1,0 +1,16 @@
+# Lokaal, zonder domein of HTTPS:
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d
+# API op :8080 (voor `npm start` in frontend-gtb), beheer op :8081/beheer
+services:
+  caddy:
+    profiles: ["niet-lokaal"]
+  frontend:
+    profiles: ["niet-lokaal"]
+  identifier:
+    environment:
+      SESSION_COOKIE_SECURE: ""
+    ports:
+      - "127.0.0.1:8080:80"
+  hoeve:
+    ports:
+      - "127.0.0.1:8081:80"

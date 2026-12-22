@@ -1,0 +1,193 @@
+@prefix mu: <http://mu.semte.ch/vocabularies/core/> .
+@prefix ext: <http://mu.semte.ch/vocabularies/ext/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Startinhoud. Alles tussen [vierkante haken] moet nog ingevuld worden;
+# de site markeert die stukken zichtbaar. Pas dit bestand aan VOOR de
+# eerste start: een migratie wordt maar een keer uitgevoerd.
+
+<http://data.goedtussenbeken.be/history-events/geschiedenis-1> a ext:HistoryEvent ;
+  mu:uuid "geschiedenis-1" ;
+  ext:year 1750 ;
+  ext:period """Vóór 1770""" ;
+  dct:title """De eerste sporen""" ;
+  dct:description """[Wat is de oudste vermelding van de hoeve of het perceel? Denk aan een akte, een cijnsboek of een naam in het parochieregister.]""" .
+
+<http://data.goedtussenbeken.be/history-events/geschiedenis-2> a ext:HistoryEvent ;
+  mu:uuid "geschiedenis-2" ;
+  ext:year 1777 ;
+  ext:period """1771–1778""" ;
+  dct:title """De Ferrariskaart""" ;
+  dct:description """Graaf de Ferraris laat de Oostenrijkse Nederlanden in detail in kaart brengen. [Staat de hoeve er al op, en lopen de beken zoals vandaag?]""" .
+
+<http://data.goedtussenbeken.be/history-events/geschiedenis-3> a ext:HistoryEvent ;
+  mu:uuid "geschiedenis-3" ;
+  ext:year 1843 ;
+  ext:period """Rond 1840""" ;
+  dct:title """De Atlas der Buurtwegen""" ;
+  dct:description """Elke gemeente tekent haar wegen en percelen op. [Welke vorm heeft de hoeve hier, en wie staat als eigenaar vermeld?]""" .
+
+<http://data.goedtussenbeken.be/history-events/geschiedenis-4> a ext:HistoryEvent ;
+  mu:uuid "geschiedenis-4" ;
+  ext:year 1900 ;
+  ext:period """[jaartal]""" ;
+  dct:title """De hoeve krijgt haar huidige vorm""" ;
+  dct:description """[Wanneer kwamen de vleugels rond de binnenkoer er, en wie boerde hier?]""" .
+
+<http://data.goedtussenbeken.be/history-events/geschiedenis-5> a ext:HistoryEvent ;
+  mu:uuid "geschiedenis-5" ;
+  ext:year 2020 ;
+  ext:period """[jaartal]""" ;
+  dct:title """Een nieuw begin""" ;
+  dct:description """[Wanneer kwam de hoeve in jullie handen en wat troffen jullie aan?]""" .
+
+<http://data.goedtussenbeken.be/history-events/geschiedenis-6> a ext:HistoryEvent ;
+  mu:uuid "geschiedenis-6" ;
+  ext:year 2026 ;
+  ext:period """Vandaag""" ;
+  dct:title """Een gîte op de hoeve""" ;
+  dct:description """Een deel van de hoeve wordt vakantiewoning voor vier personen. [Wat is er verbouwd, en wat bleef bewaard?]""" .
+
+<http://data.goedtussenbeken.be/products/honing> a schema:Product ;
+  mu:uuid "honing" ;
+  schema:position 1 ;
+  schema:name """Honing""" ;
+  schema:description """Honing van bijen op en rond de hoeve. [Welke bloesems, wie is de imker, en wanneer wordt er geslingerd?]""" ;
+  schema:size """[inhoud pot]""" ;
+  schema:price """[prijs]""" ;
+  ext:availability """[beschikbaar vanaf / uitverkocht]""" .
+
+<http://data.goedtussenbeken.be/projects/boomgaard> a ext:Project ;
+  mu:uuid "boomgaard" ;
+  schema:position 1 ;
+  dct:title """Een boomgaard op het perceel""" ;
+  ext:status """Gepland""" ;
+  dct:description """Op het open perceel onder de hoeve komt een boomgaard. [Welke fruitsoorten, hoogstam of laagstam, hoeveel bomen, en wanneer worden ze geplant?]""" .
+
+<http://data.goedtussenbeken.be/tips/tip-1> a ext:Tip ;
+  mu:uuid "tip-1" ;
+  schema:position 1 ;
+  schema:category """Te voet""" ;
+  schema:name """Door de Steenbergse Bossen""" ;
+  schema:description """Bos, grasland en bronbeekjes, met veel onverharde paden. Trek na regen stevige schoenen aan, want het kan er modderig zijn.""" ;
+  ext:facts """5,9 km, vertrek aan Kruiswaterplein 1 in Sint-Goriks-Oudenhove""" ;
+  ext:link """https://www.natuurpunt.be/natuurgebied/steenbergse-bossen""" .
+
+<http://data.goedtussenbeken.be/tips/tip-2> a ext:Tip ;
+  mu:uuid "tip-2" ;
+  schema:position 2 ;
+  schema:category """Te voet""" ;
+  schema:name """Tussen wind- en watermolens""" ;
+  schema:description """Een langere wandeling langs het molenerfgoed van Zwalm, grotendeels over verharde wegen.""" ;
+  ext:facts """9,7 km, vertrek aan Rijkekleie 1 in Zwalm""" ;
+  ext:link """https://www.routen.be/en/zwalm-windmills-walking-route""" .
+
+<http://data.goedtussenbeken.be/tips/tip-3> a ext:Tip ;
+  mu:uuid "tip-3" ;
+  schema:position 3 ;
+  schema:category """Te voet""" ;
+  schema:name """Op en rond de Berendries""" ;
+  schema:description """Te voet over de helling die wielerliefhebbers uit de koers kennen.""" ;
+  ext:facts """Vertrek aan Sint-Hubertusplein 3 in Zottegem""" ;
+  ext:link """https://www.visitvlaamseardennen.be/en/node/4709""" .
+
+<http://data.goedtussenbeken.be/tips/tip-4> a ext:Tip ;
+  mu:uuid "tip-4" ;
+  schema:position 4 ;
+  schema:category """Met de fiets""" ;
+  schema:name """In de Zwalmstreek""" ;
+  schema:description """De kortste van de drie lussen, langs de dorpen in de vallei van de Zwalm.""" ;
+  ext:facts """23,6 km, vertrek in de Eikstraat in Zwalm""" ;
+  ext:link """https://routen.be/en/node/4206""" .
+
+<http://data.goedtussenbeken.be/tips/tip-5> a ext:Tip ;
+  mu:uuid "tip-5" ;
+  schema:position 5 ;
+  schema:category """Met de fiets""" ;
+  schema:name """Fietsroute Zottegem""" ;
+  schema:description """Kastelen, dorpen langs de Zwalm en het archeocentrum van Velzeke in een lus.""" ;
+  ext:facts """28,7 km, vertrek aan Parkstraat 1 in Zottegem""" ;
+  ext:link """https://www.nodemapp.com/en/biking/routes/r954/zottegem-bike-route""" .
+
+<http://data.goedtussenbeken.be/tips/tip-6> a ext:Tip ;
+  mu:uuid "tip-6" ;
+  schema:position 6 ;
+  schema:category """Met de fiets""" ;
+  schema:name """Watermolenroute""" ;
+  schema:description """Door het heuvelland van Zwalm en Horebeke, met enkele hellingen en kasseistroken om de benen te testen.""" ;
+  ext:facts """40,7 km, volledig bewegwijzerd met knooppunten""" ;
+  ext:link """https://www.routen.be/route/4205/download/pdf""" .
+
+<http://data.goedtussenbeken.be/tips/tip-7> a ext:Tip ;
+  mu:uuid "tip-7" ;
+  schema:position 7 ;
+  schema:category """Met de fiets""" ;
+  schema:name """Mountainbiken in Zottegem""" ;
+  schema:description """Drie bewegwijzerde lussen vanaf dezelfde startplaats. De blauwe is iets meer dan half onverhard.""" ;
+  ext:facts """Blauwe lus: 29,1 km, 258 hoogtemeters""" ;
+  ext:link """https://sporza.be/nl/2026/05/20/-prachtige-parel-in-de-vlaamse-ardennen-ontdek-net-als-bert-de-onverhard-route-in-zottegem~1779277946385/""" .
+
+<http://data.goedtussenbeken.be/tips/tip-8> a ext:Tip ;
+  mu:uuid "tip-8" ;
+  schema:position 8 ;
+  schema:category """Te bekijken""" ;
+  schema:name """Boembekemolen""" ;
+  schema:description """Gerestaureerde watermolen op de Zwalm, met het bezoekerscentrum van Natuurpunt en een terras.""" ;
+  ext:facts """Michelbeke, op de grens met Sint-Goriks-Oudenhove""" ;
+  ext:link """https://www.visitvlaamseardennen.be/en/there-mill""" .
+
+<http://data.goedtussenbeken.be/tips/tip-9> a ext:Tip ;
+  mu:uuid "tip-9" ;
+  schema:position 9 ;
+  schema:category """Te bekijken""" ;
+  schema:name """Zwalmmolen""" ;
+  schema:description """Beschermde watermolen waar je op vaste dagen de molenaar aan het werk ziet.""" ;
+  ext:facts """Rekegemstraat 29, Munkzwalm""" ;
+  ext:link """https://dms.oost-vlaanderen.be/download/e586617d-0b3f-47e7-9de2-5280d26c826d/Folder%20Zwalmmolen.pdf""" .
+
+<http://data.goedtussenbeken.be/tips/tip-10> a ext:Tip ;
+  mu:uuid "tip-10" ;
+  schema:position 10 ;
+  schema:category """Te bekijken""" ;
+  schema:name """Zottegem, stad van Egmont""" ;
+  schema:description """Het kasteel in het park, de crypte van graaf Lamoraal en zijn standbeeld liggen op wandelafstand van elkaar.""" ;
+  ext:facts """Centrum van Zottegem""" ;
+  ext:link """https://visit-zottegem.be""" .
+
+<http://data.goedtussenbeken.be/tips/tip-11> a ext:Tip ;
+  mu:uuid "tip-11" ;
+  schema:position 11 ;
+  schema:category """Te bekijken""" ;
+  schema:name """Kasteel van Leeuwergem""" ;
+  schema:description """Achttiende-eeuws kasteel, enkel met een gids en op reservatie te bezoeken.""" ;
+  ext:facts """Kasteel Leeuwergem 1, Zottegem""" ;
+  ext:link """https://www.zottegem.be/home-en/things-to-see-do/architectural-heritage/castles/leeuwergem-castle""" .
+
+<http://data.goedtussenbeken.be/tips/tip-12> a ext:Tip ;
+  mu:uuid "tip-12" ;
+  schema:position 12 ;
+  schema:category """Eten en drinken""" ;
+  schema:name """Huys te Oudenhove""" ;
+  schema:description """Café in het dorp, aan het vertrekpunt van de wandeling door de Steenbergse Bossen.""" ;
+  ext:facts """Kruiswaterplein 1, Sint-Goriks-Oudenhove""" ;
+  ext:link """https://www.openingsuren.vlaanderen/cafes/9620-sint-goriks-oudenhove""" .
+
+<http://data.goedtussenbeken.be/tips/tip-13> a ext:Tip ;
+  mu:uuid "tip-13" ;
+  schema:position 13 ;
+  schema:category """Eten en drinken""" ;
+  schema:name """'t Pachthuis""" ;
+  schema:description """Marktkeuken, opgenomen in de MICHELIN Gids.""" ;
+  ext:facts """Gentse Steenweg 264, Zottegem""" ;
+  ext:link """https://guide.michelin.com/ch/de/vlaams-gewest/zottegem/restaurant/t-pachthuis""" .
+
+<http://data.goedtussenbeken.be/tips/tip-14> a ext:Tip ;
+  mu:uuid "tip-14" ;
+  schema:position 14 ;
+  schema:category """Eten en drinken""" ;
+  schema:name """[jullie favoriete adres]""" ;
+  schema:description """[Waar sturen jullie gasten zelf naartoe, en waarvoor?]""" ;
+  ext:facts """[adres]""" ;
+  ext:link """""" .

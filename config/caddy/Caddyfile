@@ -1,0 +1,45 @@
+www.{$DOMEIN} {
+	redir https://{$DOMEIN}{uri} permanent
+}
+
+{$DOMEIN} {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+
+	# Inhoud: alleen lezen, ook als de toegangsregels ooit wijzigen
+	@lezen {
+		method GET HEAD
+		path /news-items /news-items/* /history-events /history-events/* /products /products/* /projects /projects/* /tips /tips/* /bezet
+	}
+	handle @lezen {
+		reverse_proxy identifier:80
+	}
+
+	@aanvraag {
+		method POST
+		path /aanvragen
+	}
+	handle @aanvraag {
+		request_body {
+			max_size 32KB
+		}
+		reverse_proxy identifier:80
+	}
+
+	# Beheer en iCal gaan rechtstreeks naar de eigen service
+	@hoeve path /beheer /beheer/* /kalender/*
+	handle @hoeve {
+		reverse_proxy hoeve:80
+	}
+
+	handle {
+		header Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		reverse_proxy frontend:80
+	}
+}
